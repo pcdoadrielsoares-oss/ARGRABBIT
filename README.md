@@ -1,14 +1,18 @@
-# Welcome to your Lovable project
+# Pixel Time Capsule Desktop
+
+Vamo criar un site que simulado a area de trabalho do pc vai ter 3 apps Galeria, Projetos, e camera mais vai estar tudo bloqueado por enquanto e vai simular um pc antigo windos 95
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://pixel-time-capsule-desktop.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/cdb84c5f-02f7-4436-814a-9559b3c1aa45).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +24,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
