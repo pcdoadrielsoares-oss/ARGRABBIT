@@ -104,7 +104,7 @@ button { font-family: inherit; }
 .start-item .pixel-icon { width: 30px !important; height: 30px !important; }
 .start-item .menu-lock { margin-left: auto; width: 12px; opacity: .7; }
 .menu-separator { height: 2px; margin: 4px 7px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--light-edge); }
-.modal-layer { position: absolute; inset: 0 0 44px; display: flex; justify-content: center; align-items: center; z-index: 5; padding: 20px; }
+.modal-layer { position: absolute; inset: 0 0 44px; display: flex; justify-content: center; align-items: center; z-index: 5; padding: 20px; overflow: auto; }
 .retro-window { width: 410px; max-width: 100%; background: var(--card); padding: 3px; box-shadow: var(--raised), 2px 3px 0 color-mix(in oklch, var(--foreground) 25%, transparent); }
 .window-title { height: 26px; background: var(--primary); color: var(--primary-foreground); display: flex; align-items: center; padding: 3px 3px 3px 6px; gap: 6px; font-weight: 700; }
 .window-title .pixel-icon { width: 17px !important; height: 17px !important; }
@@ -117,6 +117,25 @@ button { font-family: inherit; }
 .window-footer { padding: 0 20px 20px; text-align: center; }
 .window-footer .retro-button { min-width: 88px; }
 .about-heading { font-family: Arial, sans-serif; font-size: 23px; margin-bottom: 14px; }
+.video-window { width: 520px; }
+.video-body { display: block; padding: 14px 14px 10px; }
+.tape-frame { position: relative; box-shadow: var(--sunken); background: var(--foreground); }
+.tape-frame img, .tape-frame video { display: block; width: 100%; height: auto; }
+.tape-frame video { max-height: 58svh; object-fit: contain; }
+.tape-scanlines { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 28%, transparent) 0 1px, transparent 1px 3px); }
+.tape-overlay { position: absolute; inset: 0; display: grid; place-items: center; }
+.tape-play { position: relative; width: 58px; height: 46px; display: grid; place-items: center; background: var(--card); box-shadow: var(--raised); color: var(--foreground); }
+.tape-play svg { width: 21px; height: 21px; fill: currentColor; }
+.tape-play .lock-badge { right: -11px; bottom: -11px; }
+.tape-caption { display: flex; align-items: start; gap: 14px; padding: 14px 4px 4px; }
+.tape-caption .pixel-icon { flex-shrink: 0; }
+.tape-caption p { margin: 0 0 8px; line-height: 1.6; }
+.tape-caption .secondary-text { color: var(--muted-foreground); }
+@media (max-width: 600px) {
+  .video-window { width: 100%; }
+  .video-body { padding: 10px 10px 8px; }
+  .tape-caption { gap: 10px; padding: 11px 2px 2px; }
+}
 @media (max-width: 600px) {
   .desktop-icons { top: 20px; left: 12px; gap: 16px; }
   .wallpaper-mark { transform: translate(30px, 25px); }

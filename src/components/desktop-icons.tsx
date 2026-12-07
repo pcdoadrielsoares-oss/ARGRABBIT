@@ -1,4 +1,4 @@
-export type DesktopIconName = "gallery" | "projects" | "camera" | "lock";
+export type DesktopIconName = "gallery" | "projects" | "camera" | "lock" | "incidente";
 
 export function PixelIcon({ name }: { name: DesktopIconName }) {
   return (
@@ -31,6 +31,15 @@ export function PixelIcon({ name }: { name: DesktopIconName }) {
         <path className="ink" d="M15 17h4v5h-4z" />
         <path className="paper" d="M15 17h2v2h-2z" />
         <path className="red" d="M24 13h2v2h-2z" />
+      </>}
+      {name === "incidente" && <>
+        <path className="ink" d="M2 8h28v18H2z" />
+        <path className="gray" d="M3 9h26v16H3z" />
+        <path className="paper" d="M5 11h22v6H5z" />
+        <path className="red" d="M6 12h9v2H6z" />
+        <path className="ochre" d="M17 12h9v2h-9zM6 15h20v1H6z" />
+        <path className="ink" d="M6 19h7v4H6zM19 19h7v4h-7z" />
+        <path className="silver" d="M7 20h5v2H7zM20 20h5v2h-5z" />
       </>}
       {name === "lock" && <>
         <path className="ink" d="M10 2h12v3h3v10h3v15H4V15h3V5h3z" />

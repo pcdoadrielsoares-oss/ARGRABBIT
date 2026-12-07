@@ -32,4 +32,6 @@ use the editor.
 ## Application rules
 - Keep the desktop simulation browser-only and define its pixel graphics and retro control styles with shared CSS tokens; the simulation does not need a backend.
 - Define application availability in the shared desktop app registry so desktop shortcuts and the Start menu stay consistent.
+- Gate time-based app content through the registry's release date so shortcuts, the Start menu and windows share one availability rule.
+- Serve desktop media (video, cover art) through CDN asset pointers imported as JSON, never as binaries committed to the repo.
 - Synthesize interaction sounds through a lazy browser Web Audio controller with a shared mute gain; user gestures unlock playback without media downloads or autoplay.
