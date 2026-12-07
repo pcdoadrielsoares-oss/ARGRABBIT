@@ -32,3 +32,4 @@ use the editor.
 ## Application rules
 - Keep the desktop simulation browser-only and define its pixel graphics and retro control styles with shared CSS tokens; the simulation does not need a backend.
 - Define application availability in the shared desktop app registry so desktop shortcuts and the Start menu stay consistent.
+- Synthesize interaction sounds through a lazy browser Web Audio controller with a shared mute gain; user gestures unlock playback without media downloads or autoplay.

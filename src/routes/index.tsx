@@ -4,6 +4,7 @@ import { Info, LockKeyhole, Monitor, Volume2, VolumeX, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LockBadge, PixelIcon, WindowsFlag } from "@/components/desktop-icons";
 import { desktopApps } from "@/lib/desktop-apps";
+import { createDesktopSounds, type DesktopSound } from "@/lib/desktop-sounds";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -26,8 +27,25 @@ function Index() {
   const okRef = useRef<HTMLButtonElement>(null);
   const shortcutRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const currentApp = desktopApps.find(app => app.name === opened);
+  const soundRef = useRef<ReturnType<typeof createDesktopSounds> | null>(null);
+
+  function playSound(sound: DesktopSound) {
+    soundRef.current ??= createDesktopSounds();
+    void soundRef.current.play(sound);
+  }
+
+  function toggleSound() {
+    const nextMuted = !muted;
+    soundRef.current ??= createDesktopSounds();
+    soundRef.current.setMuted(nextMuted);
+    setMuted(nextMuted);
+    if (!nextMuted) playSound("menu");
+  }
+
+  useEffect(() => () => { soundRef.current?.dispose(); soundRef.current = null; }, []);
 
   const closeWindow = () => {
+    if (opened) playSound("close");
     setOpened(null);
     if (selected) shortcutRefs.current[selected]?.focus();
   };
@@ -44,14 +62,15 @@ function Index() {
   }, [opened]);
 
   function openApp(name: string) {
+    playSound("locked");
     setSelected(name);
     setOpened(name);
     setStartOpen(false);
   }
 
   return (
-    <main className="desktop" aria-label="Área de trabalho Windows 95" onClick={() => setStartOpen(false)} onKeyDown={event => {
-      if (event.key === "Escape") { closeWindow(); setStartOpen(false); }
+    <main className="desktop" aria-label="Área de trabalho Windows 95" onClick={() => { if (startOpen) playSound("click"); setStartOpen(false); }} onKeyDown={event => {
+      if (event.key === "Escape") { closeWindow(); if (startOpen) playSound("click"); setStartOpen(false); }
     }}>
       <div className="desktop-icons" aria-label="Aplicativos">
         {desktopApps.map(app => (
@@ -95,16 +114,16 @@ function Index() {
         <div className="start-items">
           {desktopApps.map(app => <Button variant="retro" className="start-item" key={app.id} onClick={() => openApp(app.name)}><PixelIcon name={app.id} /><span>{app.name}</span><LockKeyhole className="menu-lock" /></Button>)}
           <div className="menu-separator" />
-          <Button variant="retro" className="start-item" onClick={() => { setOpened("about"); setStartOpen(false); }}><Info /><span>Sobre o Windows</span></Button>
+          <Button variant="retro" className="start-item" onClick={() => { playSound("open"); setOpened("about"); setStartOpen(false); }}><Info /><span>Sobre o Windows</span></Button>
         </div>
       </nav>}
 
       <footer className="taskbar" aria-label="Barra de tarefas" onClick={event => event.stopPropagation()}>
-        <Button variant="retro" className={`start-button ${startOpen ? "pressed" : ""}`} aria-expanded={startOpen} aria-label="Iniciar" onClick={() => setStartOpen(value => !value)}><WindowsFlag />Iniciar</Button>
+        <Button variant="retro" className={`start-button ${startOpen ? "pressed" : ""}`} aria-expanded={startOpen} aria-label="Iniciar" onClick={() => { playSound(startOpen ? "click" : "menu"); setStartOpen(value => !value); }}><WindowsFlag />Iniciar</Button>
         <div className="taskbar-divider" />
-        <Button variant="retro" className="task-button" onClick={() => { setStartOpen(false); if (opened) closeWindow(); }}><Monitor />{opened ? (currentApp?.name ?? "Sobre o Windows") : "Área de trabalho"}</Button>
+        <Button variant="retro" className="task-button" onClick={() => { setStartOpen(false); if (opened) closeWindow(); else playSound("click"); }}><Monitor />{opened ? (currentApp?.name ?? "Sobre o Windows") : "Área de trabalho"}</Button>
         <div className="system-tray">
-          <Button variant="retro" className="tray-button" aria-label={muted ? "Ativar som" : "Silenciar"} title={muted ? "Ativar som" : "Silenciar"} aria-pressed={muted} onClick={() => setMuted(value => !value)}>{muted ? <VolumeX /> : <Volume2 />}</Button>
+          <Button variant="retro" className="tray-button" aria-label={muted ? "Ativar som" : "Silenciar"} title={muted ? "Ativar som" : "Silenciar"} aria-pressed={muted} onClick={toggleSound}>{muted ? <VolumeX /> : <Volume2 />}</Button>
           <time aria-label="Hora atual">{clock}</time>
         </div>
       </footer>
