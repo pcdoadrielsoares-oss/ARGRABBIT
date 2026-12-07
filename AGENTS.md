@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Keep the desktop simulation browser-only and define its pixel graphics and retro control styles with shared CSS tokens; the simulation does not need a backend.
+- Define application availability in the shared desktop app registry so desktop shortcuts and the Start menu stay consistent.

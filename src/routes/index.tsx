@@ -1,23 +1,113 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { Info, LockKeyhole, Monitor, Volume2, VolumeX, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { LockBadge, PixelIcon, WindowsFlag } from "@/components/desktop-icons";
+import { desktopApps } from "@/lib/desktop-apps";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({ meta: [
+    { title: "Área de trabalho — Meu PC Windows 95" },
+    { name: "description", content: "Seu computador retrô, com Galeria, Projetos e Câmera em uma área de trabalho inspirada no Windows 95." },
+    { property: "og:title", content: "Área de trabalho — Meu PC Windows 95" },
+    { property: "og:description", content: "Uma viagem ao Windows 95: uma área de trabalho com ícones pixelados e aplicativos bloqueados por enquanto." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [selected, setSelected] = useState<string | null>(null);
+  const [opened, setOpened] = useState<string | null>(null);
+  const [startOpen, setStartOpen] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const [clock, setClock] = useState("--:--");
+  const okRef = useRef<HTMLButtonElement>(null);
+  const shortcutRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const currentApp = desktopApps.find(app => app.name === opened);
+
+  const closeWindow = () => {
+    setOpened(null);
+    if (selected) shortcutRefs.current[selected]?.focus();
+  };
+
+  useEffect(() => {
+    const updateClock = () => setClock(new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }));
+    updateClock();
+    const timer = window.setInterval(updateClock, 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    if (opened) okRef.current?.focus();
+  }, [opened]);
+
+  function openApp(name: string) {
+    setSelected(name);
+    setOpened(name);
+    setStartOpen(false);
+  }
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="desktop" aria-label="Área de trabalho Windows 95" onClick={() => setStartOpen(false)} onKeyDown={event => {
+      if (event.key === "Escape") { closeWindow(); setStartOpen(false); }
+    }}>
+      <div className="desktop-icons" aria-label="Aplicativos">
+        {desktopApps.map(app => (
+          <Button key={app.id} ref={element => { shortcutRefs.current[app.name] = element; }} variant="desktop" className={selected === app.name ? "selected" : ""} aria-label={`${app.name} — bloqueado`} onClick={() => openApp(app.name)}>
+            <span className="icon-wrap"><PixelIcon name={app.id} /><LockBadge /></span>
+            <span className="shortcut-label">{app.name}</span>
+          </Button>
+        ))}
+      </div>
+
+      <div className="wallpaper" aria-hidden="true">
+        <div className="wallpaper-mark">
+          <WindowsFlag />
+          <div className="wallpaper-microsoft">Microsoft<span>®</span></div>
+          <div className="wallpaper-wordmark">Windows <span>95</span></div>
+          <div className="wallpaper-edition">Personal computer</div>
+        </div>
+      </div>
+
+      {opened && <div className="modal-layer" onClick={event => event.stopPropagation()}>
+        <section className="retro-window" role="dialog" aria-modal="true" aria-labelledby="window-heading" aria-describedby="window-description" onKeyDown={event => {
+          if (event.key === "Tab") { event.preventDefault(); okRef.current?.focus(); }
+        }}>
+          <div className="window-title">
+            {currentApp ? <PixelIcon name={currentApp.id} /> : <Monitor size={16} />}
+            <span id="window-heading">{currentApp ? `${currentApp.name}` : "Sobre o Windows"}</span>
+            <Button variant="retro" className="close-button" aria-label="Fechar janela" onClick={closeWindow}><X /></Button>
+          </div>
+          <div className="window-body">
+            {currentApp ? <PixelIcon name="lock" /> : <WindowsFlag />}
+            <div id="window-description">
+              {currentApp ? <><p>Este aplicativo está bloqueado.</p><p className="secondary-text">{currentApp.name} ainda não está disponível.<br />Volte em breve!</p></> : <><div className="about-heading">Microsoft Windows 95</div><p>Meu PC · Edição pessoal</p><p className="secondary-text">Uma pequena viagem no tempo.<br />© 1995 Microsoft Corporation.<br />Simulação independente, sem afiliação à Microsoft.</p></>}
+            </div>
+          </div>
+          <div className="window-footer"><Button ref={okRef} variant="retro" onClick={closeWindow}>OK</Button></div>
+        </section>
+      </div>}
+
+      {startOpen && <nav className="start-menu" aria-label="Menu Iniciar" onClick={event => event.stopPropagation()}>
+        <div className="start-sidebar"><span>Windows <b>95</b></span></div>
+        <div className="start-items">
+          {desktopApps.map(app => <Button variant="retro" className="start-item" key={app.id} onClick={() => openApp(app.name)}><PixelIcon name={app.id} /><span>{app.name}</span><LockKeyhole className="menu-lock" /></Button>)}
+          <div className="menu-separator" />
+          <Button variant="retro" className="start-item" onClick={() => { setOpened("about"); setStartOpen(false); }}><Info /><span>Sobre o Windows</span></Button>
+        </div>
+      </nav>}
+
+      <footer className="taskbar" aria-label="Barra de tarefas" onClick={event => event.stopPropagation()}>
+        <Button variant="retro" className={`start-button ${startOpen ? "pressed" : ""}`} aria-expanded={startOpen} aria-label="Iniciar" onClick={() => setStartOpen(value => !value)}><WindowsFlag />Iniciar</Button>
+        <div className="taskbar-divider" />
+        <Button variant="retro" className="task-button" onClick={() => { setStartOpen(false); if (opened) closeWindow(); }}><Monitor />{opened ? (currentApp?.name ?? "Sobre o Windows") : "Área de trabalho"}</Button>
+        <div className="system-tray">
+          <Button variant="retro" className="tray-button" aria-label={muted ? "Ativar som" : "Silenciar"} title={muted ? "Ativar som" : "Silenciar"} aria-pressed={muted} onClick={() => setMuted(value => !value)}>{muted ? <VolumeX /> : <Volume2 />}</Button>
+          <time aria-label="Hora atual">{clock}</time>
+        </div>
+      </footer>
+    </main>
   );
 }
