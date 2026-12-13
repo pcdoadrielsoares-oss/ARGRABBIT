@@ -148,3 +148,23 @@ button { font-family: inherit; }
   .system-tray { gap: 4px; padding-right: 7px; }
   .window-body { padding: 22px 15px 14px; gap: 14px; }
 }
+
+.maximized-layer { padding: 5px; align-items: stretch; }
+.maximized-window { width: 100%; height: 100%; display: flex; flex-direction: column; min-height: 0; }
+.maximized-window .window-title { flex-shrink: 0; }
+.rabbit-body { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: auto; }
+.rabbit-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px; }
+.rabbit-toolbar > span { flex: 1; min-width: 120px; background: var(--light-edge); box-shadow: var(--sunken); padding: 6px; }
+.rabbit-file-area { background: var(--light-edge); box-shadow: var(--sunken); margin: 0 6px; padding: 14px; flex: 1; min-height: 100px; }
+.rabbit-file { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.rabbit-file > button:first-child { min-width: 150px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.rabbit-status { box-shadow: var(--sunken); margin: 6px; padding: 5px 8px; }
+.rabbit-login { flex: 1; display: grid; place-items: center; overflow: auto; }
+.admin-form { padding: 16px; max-width: 640px; width: 100%; }
+.admin-form h2 { font-size: 16px; margin: 0 0 14px; }
+.admin-form label { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.admin-form input { background: var(--light-edge); color: var(--foreground); box-shadow: var(--sunken); border: 0; padding: 8px; font: inherit; min-width: 0; width: 100%; }
+.admin-form p { line-height: 1.6; }
+.admin-actions { display: flex; gap: 8px; }
+.rabbit-notice { padding: 0 16px; }
+@media (max-height: 650px) { .desktop-icons { gap: 4px; top: 8px; } .desktop-shortcut { height: 78px; } }

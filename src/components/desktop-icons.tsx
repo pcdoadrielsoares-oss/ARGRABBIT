@@ -1,8 +1,9 @@
-export type DesktopIconName = "gallery" | "projects" | "camera" | "lock" | "incidente" | "folder" | "file-video";
+export type DesktopIconName = "gallery" | "projects" | "camera" | "lock" | "incidente" | "folder" | "file-video" | "rabbit";
 
 export function PixelIcon({ name }: { name: DesktopIconName }) {
   return (
     <svg className="pixel-icon" viewBox="0 0 32 32" aria-hidden="true">
+      {name === "rabbit" && <><path className="ink" d="M8 2h5v10h6V2h5v16h3v10H5V18h3z"/><path className="paper" d="M9 3h3v12h8V3h3v16h3v8H6v-8h3z"/><path className="red" d="M10 5h1v7h-1zM21 5h1v7h-1z"/><path className="ink" d="M10 19h3v3h-3zM20 19h3v3h-3zM15 23h3v2h-3z"/></>}
       {name === "gallery" && <>
         <path className="ink" d="M3 5h23v3h3v22H6v-3H3z" />
         <path className="gray" d="M7 9h21v20H7z" />
