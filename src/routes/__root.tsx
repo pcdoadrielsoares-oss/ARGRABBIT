@@ -84,7 +84,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Meu PC — Windows 95" },
       { name: "description", content: "Uma área de trabalho nostálgica inspirada no Windows 95." },
       { property: "og:title", content: "Meu PC — Windows 95" },
-      { property: "og:description", content: "Uma área de trabalho nostálgica inspirada no Windows 95." },
+      {
+        property: "og:description",
+        content: "Uma área de trabalho nostálgica inspirada no Windows 95.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
