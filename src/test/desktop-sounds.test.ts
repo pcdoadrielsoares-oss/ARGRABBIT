@@ -5,8 +5,22 @@ afterEach(() => vi.unstubAllGlobals());
 
 function mockAudio() {
   const start = vi.fn();
-  const masterGain = { value: 0, cancelScheduledValues: vi.fn(), setValueAtTime: vi.fn(), linearRampToValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() };
-  const createOscillator = vi.fn(() => ({ type: "", frequency: { setValueAtTime: vi.fn() }, connect: vi.fn(), disconnect: vi.fn(), start, stop: vi.fn(), onended: null }));
+  const masterGain = {
+    value: 0,
+    cancelScheduledValues: vi.fn(),
+    setValueAtTime: vi.fn(),
+    linearRampToValueAtTime: vi.fn(),
+    exponentialRampToValueAtTime: vi.fn(),
+  };
+  const createOscillator = vi.fn(() => ({
+    type: "",
+    frequency: { setValueAtTime: vi.fn() },
+    connect: vi.fn(),
+    disconnect: vi.fn(),
+    start,
+    stop: vi.fn(),
+    onended: null,
+  }));
   class FakeAudioContext {
     currentTime = 0;
     state = "running";

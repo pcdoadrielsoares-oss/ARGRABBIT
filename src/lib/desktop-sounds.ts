@@ -48,7 +48,10 @@ export function createDesktopSounds() {
         envelope.gain.exponentialRampToValueAtTime(0.001, at + duration);
         oscillator.connect(envelope);
         envelope.connect(output);
-        oscillator.onended = () => { oscillator.disconnect(); envelope.disconnect(); };
+        oscillator.onended = () => {
+          oscillator.disconnect();
+          envelope.disconnect();
+        };
         oscillator.start(at);
         oscillator.stop(at + duration + 0.01);
       });

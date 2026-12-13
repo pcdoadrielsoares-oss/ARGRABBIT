@@ -2,14 +2,14 @@ import { describe, expect, it } from "vitest";
 import { desktopApps, isAppAvailable, releaseDateLabel, type DesktopApp } from "@/lib/desktop-apps";
 
 function appByName(name: string): DesktopApp {
-  const app = desktopApps.find(app => app.name === name);
+  const app = desktopApps.find((app) => app.name === name);
   if (!app) throw new Error(`${name} is missing from the desktop app registry`);
   return app;
 }
 
 describe("Desktop application availability", () => {
-  it.each(["Galeria", "Projetos", "Câmera"])("keeps %s locked", name => {
-    expect(desktopApps.find(app => app.name === name)?.locked).toBe(true);
+  it.each(["Galeria", "Projetos", "Câmera"])("keeps %s locked", (name) => {
+    expect(desktopApps.find((app) => app.name === name)?.locked).toBe(true);
   });
 
   it("keeps the three original apps unavailable on 07/12/2026", () => {
