@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { adminSequence, isRabbitReleased } from '@/lib/rabbit-rules';
+import { adminSequence, isRabbitFileSizeAllowed, isRabbitReleased } from '@/lib/rabbit-rules';
 import { desktopApps, isAppAvailable } from '@/lib/desktop-apps';
 describe('Rabbit Verse', () => {
+  it('accepts files above the previous 20 MB limit through exactly 1 GB', () => {
+    expect(isRabbitFileSizeAllowed(21 * 1024 * 1024)).toBe(true);
+    expect(isRabbitFileSizeAllowed(1024 * 1024 * 1024)).toBe(true);
+  });
+  it('rejects files larger than 1 GB', () => {
+    expect(isRabbitFileSizeAllowed(1024 * 1024 * 1024 + 1)).toBe(false);
+  });
   it('is available to everyone immediately', () => {
     const app = desktopApps.find(app => app.id === 'rabbit');
     expect(app).toBeDefined();

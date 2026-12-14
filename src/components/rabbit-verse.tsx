@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { loginAdmin, logoutAdmin, getAdminState, listAdminFiles, listRabbitFiles, prepareRabbitUpload, saveRabbitFile, editRabbitFile, deleteRabbitFile, openRabbitFile } from '@/lib/rabbit.functions';
-import { isRabbitReleased } from '@/lib/rabbit-rules';
+import { isRabbitFileSizeAllowed, isRabbitReleased } from '@/lib/rabbit-rules';
 
 type RabbitFile = Awaited<ReturnType<typeof listRabbitFiles>>[number];
 export function RabbitVerse({ adminPanel = false }: { adminPanel?: boolean }) {
@@ -39,10 +39,10 @@ export function RabbitVerse({ adminPanel = false }: { adminPanel?: boolean }) {
     const release_at = date ? new Date(`${date}T00:00:00-03:00`).toISOString() : null;
     if (editing) return editFn({ data: { id: editing.id, name, release_at } });
     if (!file) throw new Error('Escolha um arquivo.');
-    if (file.size > 20 * 1024 * 1024) throw new Error('O arquivo deve ter até 20 MB.');
+    if (!isRabbitFileSizeAllowed(file.size)) throw new Error('O arquivo deve ter até 1 GB.');
     const upload = await prepareFn({ data: { filename: file.name } });
     const { error } = await supabase.storage.from('rabbit-files').uploadToSignedUrl(upload.path, upload.token, file);
-    if (error) throw new Error('Não foi possível enviar. Use um dos formatos aceitos e até 20 MB.');
+    if (error) throw new Error('Não foi possível enviar. Use um dos formatos aceitos e até 1 GB.');
     return saveFn({ data: { name, release_at, path: upload.path, original_name: file.name } });
   }, onSuccess: async () => { setName(''); setDate(''); setFile(null); setEditing(null); setInputKey(v => v + 1); setNotice('Arquivo salvo.'); await refresh(); } });
   const remove = useMutation({ mutationFn: (id: string) => deleteFn({ data: { id } }), onSuccess: refresh });
@@ -62,7 +62,7 @@ export function RabbitVerse({ adminPanel = false }: { adminPanel?: boolean }) {
       <label>Nome do arquivo<input value={name} onChange={e => setName(e.target.value)} maxLength={160} required /></label>
       {!editing && <label>Arquivo<input key={inputKey} type="file" accept=".pdf,.png,.jpg,.jpeg,.txt,.mp4,.zip" onChange={e => setFile(e.target.files?.[0] ?? null)} required /></label>}
       <label>Dia do lançamento (opcional)<input type="date" value={date} onChange={e => setDate(e.target.value)} /></label>
-      <p>Sem data: disponível imediatamente. Com data: liberação à meia-noite de Brasília. PDF, imagens, TXT, MP4 ou ZIP · até 20 MB.</p>
+      <p>Sem data: disponível imediatamente. Com data: liberação à meia-noite de Brasília. PDF, imagens, TXT, MP4 ou ZIP · até 1 GB.</p>
       <div className="admin-actions"><Button variant="retro" disabled={save.isPending}>{save.isPending ? 'Salvando…' : 'Salvar arquivo'}</Button>{editing && <Button type="button" variant="retro" onClick={() => { setEditing(null); setName(''); setDate(''); }}>Cancelar edição</Button>}</div>
     </form>}
     {(notice || error) && <p role="status" className="rabbit-notice">{error instanceof Error ? error.message : notice}</p>}

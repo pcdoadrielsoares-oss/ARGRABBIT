@@ -37,6 +37,7 @@ use the editor.
 - Synthesize interaction sounds through a lazy browser Web Audio controller with a shared mute gain; user gestures unlock playback without media downloads or autoplay.
 
 - Rabbit Verse uses private Cloud storage and server-verified encrypted admin sessions; never ship administrative credentials to the browser.
+- Keep the Rabbit Verse upload size validation and messages consistent with its Cloud bucket limit so accepted files can be stored.
 - Public file lists and signed read URLs enforce release timestamps on the server; calendar dates use Brasília midnight for predictable releases.
 
 - Render file-based desktop apps with the shared FileExplorer and registry files so folder navigation and release checks stay consistent.
