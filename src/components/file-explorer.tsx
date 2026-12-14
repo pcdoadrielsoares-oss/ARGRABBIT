@@ -62,7 +62,7 @@ export function FileExplorer({ app, released, onOpenFile, onBack, onCloseWindow 
       {openFile ? <div className="window-body video-body">
         <div className="tape-frame">
           {released ? <video src={openFile.src} poster={openFile.poster} controls playsInline preload="none" aria-label={`Fita ${openFile.name}`} /> : <>
-            <img src={openFile.poster} alt={`Capa de ${openFile.name}: uma rua à noite com um caminhão de sorvetes na neve`} />
+            <img src={openFile.poster} width={640} height={480} fetchPriority="high" alt={`Capa de ${openFile.name}: uma rua à noite com um caminhão de sorvetes na neve`} />
             <span className="tape-scanlines" aria-hidden="true" />
             <span className="tape-overlay" aria-hidden="true"><span className="tape-play"><Play /><LockBadge /></span></span>
           </>}

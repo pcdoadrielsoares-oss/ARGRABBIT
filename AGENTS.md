@@ -38,3 +38,5 @@ use the editor.
 
 - Rabbit Verse uses private Cloud storage and server-verified encrypted admin sessions; never ship administrative credentials to the browser.
 - Public file lists and signed read URLs enforce release timestamps on the server; calendar dates use Brasília midnight for predictable releases.
+
+- Render file-based desktop apps with the shared FileExplorer and registry files so folder navigation and release checks stay consistent.

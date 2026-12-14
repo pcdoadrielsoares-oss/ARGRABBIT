@@ -1,14 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Info, LockKeyhole, Monitor, Play, Volume2, VolumeX, X } from "lucide-react";
+import { Info, LockKeyhole, Monitor, Volume2, VolumeX, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LockBadge, PixelIcon, WindowsFlag } from "@/components/desktop-icons";
-import { desktopApps, isAppAvailable, releaseDateLabel, type DesktopApp } from "@/lib/desktop-apps";
+import { desktopApps, isAppAvailable, type DesktopApp } from "@/lib/desktop-apps";
 import { createDesktopSounds, type DesktopSound } from "@/lib/desktop-sounds";
 import { RabbitVerse } from "@/components/rabbit-verse";
 import { adminSequence } from "@/lib/rabbit-rules";
-import tapeVideo from "@/assets/fita_vhs_neve.mp4.asset.json";
-import tapePoster from "@/assets/incidente_1942_capa.jpg.asset.json";
+import { FileExplorer } from "@/components/file-explorer";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -125,22 +124,7 @@ function Index() {
             <span id="window-heading">{currentApp ? `${currentApp.name}` : opened === "admin" ? "Administração" : "Sobre o Windows"}</span>
             <Button variant="retro" className="close-button" aria-label="Fechar janela" onClick={closeWindow}><X /></Button>
           </div>
-          {currentApp?.id === "rabbit" || opened === "admin" ? <RabbitVerse key={opened} adminPanel={opened === "admin"} /> : currentApp?.id === "incidente" ? <div className="window-body video-body" id="window-description">
-            <div className="tape-frame">
-              {appReleased ? <video src={tapeVideo.url} poster={tapePoster.url} controls playsInline preload="none" aria-label="Fita Incidente 1942" /> : <>
-                <img src={tapePoster.url} alt="Capa da fita Incidente 1942: uma rua à noite com um caminhão de sorvetes na neve" />
-                <span className="tape-scanlines" aria-hidden="true" />
-                <span className="tape-overlay" aria-hidden="true"><span className="tape-play"><Play /><LockBadge /></span></span>
-              </>}
-            </div>
-            <div className="tape-caption">
-              <PixelIcon name={appReleased ? "incidente" : "lock"} />
-              <div>
-                <p>{appReleased ? "A fita está liberada." : "Esta fita ainda não pode ser assistida."}</p>
-                <p className="secondary-text">{appReleased ? "Fita VHS · 12 segundos" : `Liberação: ${releaseDateLabel(currentApp)}`}</p>
-              </div>
-            </div>
-          </div> : <div className="window-body">
+          {currentApp?.id === "rabbit" || opened === "admin" ? <RabbitVerse key={opened} adminPanel={opened === "admin"} /> : currentApp?.id === "incidente" ? <div id="window-description"><FileExplorer app={currentApp} released={appReleased} onOpenFile={() => playSound(appReleased ? "open" : "locked")} onBack={() => playSound("click")} onCloseWindow={closeWindow} /></div> : <div className="window-body">
             {currentApp ? <PixelIcon name="lock" /> : <WindowsFlag />}
             <div id="window-description">
               {currentApp ? <><p>Este aplicativo está bloqueado.</p><p className="secondary-text">{currentApp.name} ainda não está disponível.<br />Volte em breve!</p></> : <><div className="about-heading">Microsoft Windows 95</div><p>Meu PC · Edição pessoal</p><p className="secondary-text">Uma pequena viagem no tempo.<br />© 1995 Microsoft Corporation.<br />Simulação independente, sem afiliação à Microsoft.</p></>}

@@ -1,4 +1,4 @@
 # Tarefas
-- [x] Adicionar Rabbit Verse e entrada Admin.
-- [x] Proteger painel e guardar arquivos com lançamento programado.
-- [x] Verificar acesso, publicação e bloqueio antes da data.
+- [x] Corrigir e verificar as janelas, os sons e a recuperação de conexão no painel.
+- [x] Comparar os controles no preview e no site publicado.
+- [ ] Verificar a hospedagem externa — aguardando o nome ou link do site do usuário.

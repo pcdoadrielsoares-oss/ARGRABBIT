@@ -29,7 +29,7 @@ export function RabbitVerse({ adminPanel = false }: { adminPanel?: boolean }) {
   const state = useQuery({ queryKey: ['rabbit-admin-session'], queryFn: () => stateFn(), enabled: adminPanel, retry: false });
   const admin = adminPanel && state.data?.admin === true;
   const files = useQuery({ queryKey: ['rabbit-files', admin ? 'admin' : 'public'], queryFn: () => admin ? adminFn() : publicFn(), enabled: !adminPanel || admin, retry: false });
-  const refresh = async () => { await cache.invalidateQueries({ queryKey: ['rabbit-files'] }); };
+  const refresh = async () => { await Promise.all([cache.invalidateQueries({ queryKey: ['rabbit-files'] }), cache.invalidateQueries({ queryKey: ['rabbit-admin-session'] })]); };
   const login = useMutation({ mutationFn: () => loginFn({ data: { password } }), onSuccess: async result => {
     setPassword(''); setNotice(result.ok ? '' : 'Senha incorreta.');
     await cache.invalidateQueries({ queryKey: ['rabbit-admin-session'] });
@@ -52,6 +52,7 @@ export function RabbitVerse({ adminPanel = false }: { adminPanel?: boolean }) {
     <h2>Painel de administração</h2><p>Digite sua senha para gerenciar os arquivos do Rabbit Verse.</p>
     <label>Senha<input autoFocus type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required /></label>
     <Button variant="retro" disabled={login.isPending || state.isPending}>Entrar</Button>
+    {state.isError && <Button type="button" variant="retro" onClick={() => void state.refetch()}>Tentar novamente</Button>}
     {(notice || error) && <p role="alert">{notice || (error instanceof Error ? error.message : 'Não foi possível entrar.')}</p>}
   </form></div>;
   return <div className="rabbit-body">

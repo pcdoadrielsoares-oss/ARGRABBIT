@@ -168,3 +168,18 @@ button { font-family: inherit; }
 .admin-actions { display: flex; gap: 8px; }
 .rabbit-notice { padding: 0 16px; }
 @media (max-height: 650px) { .desktop-icons { gap: 4px; top: 8px; } .desktop-shortcut { height: 78px; } }
+
+.explorer-menu { display: flex; gap: 16px; padding: 6px 10px; border-bottom: 1px solid var(--border); }
+.explorer-toolbar { display: flex; align-items: center; gap: 6px; padding: 6px; }
+.explorer-toolbar .nav-button { width: 30px; min-width: 30px; padding: 5px; }
+.explorer-toolbar .inert { display: grid; place-items: center; color: var(--muted-foreground); }
+.explorer-address { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+.address-label { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.address-label .pixel-icon { width: 18px !important; height: 18px !important; }
+.address-field { flex: 1; min-width: 0; padding: 6px; background: var(--light-edge); box-shadow: var(--sunken); overflow-wrap: anywhere; }
+.explorer-list { list-style: none; margin: 0 6px; padding: 14px; min-height: 220px; background: var(--light-edge); box-shadow: var(--sunken); }
+.explorer-item { display: flex; flex-direction: column; height: auto; max-width: 100%; gap: 8px; padding: 10px; box-shadow: none; background: transparent; white-space: normal; }
+.explorer-item .item-icon { position: relative; width: 42px; height: 42px; }
+.explorer-item .item-label { overflow-wrap: anywhere; }
+.explorer-item.selected .item-label { background: var(--primary); color: var(--primary-foreground); }
+.explorer-status { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 6px; padding: 6px; box-shadow: var(--sunken); }
