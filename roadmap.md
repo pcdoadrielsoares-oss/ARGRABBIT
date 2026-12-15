@@ -1,4 +1,4 @@
 # Tarefas
-- [x] Corrigir e verificar as janelas, os sons e a recuperação de conexão no painel.
-- [x] Comparar os controles no preview e no site publicado.
-- [ ] Verificar a hospedagem externa — aguardando o nome ou link do site do usuário.
+- [ ] Substituir Rabbit Verse e Admin pelo catálogo HQS.
+- [ ] Adicionar a capa e proteger o PDF HQ ESPECIAL NATAL até 25/12/2026.
+- [ ] Verificar catálogo, data de liberação e abertura do PDF.

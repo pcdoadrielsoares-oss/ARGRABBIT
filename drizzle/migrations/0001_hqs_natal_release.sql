@@ -1,0 +1,1 @@
+CREATE POLICY "HQ especial Natal available from Christmas" ON storage.objects FOR SELECT TO anon, authenticated USING (bucket_id = 'hqs' AND name = 'hq-especial-natal.pdf' AND now() >= TIMESTAMPTZ '2026-12-25 00:00:00-03');

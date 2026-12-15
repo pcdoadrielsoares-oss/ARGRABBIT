@@ -8,6 +8,13 @@
       "when": 1797188850144,
       "tag": "0000_rabbit_files",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797365700974,
+      "tag": "0001_hqs_natal_release",
+      "breakpoints": true
     }
   ]
 }

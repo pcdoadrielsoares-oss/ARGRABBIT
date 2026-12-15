@@ -5,16 +5,15 @@ import { Button } from "@/components/ui/button";
 import { LockBadge, PixelIcon, WindowsFlag } from "@/components/desktop-icons";
 import { desktopApps, isAppAvailable, type DesktopApp } from "@/lib/desktop-apps";
 import { createDesktopSounds, type DesktopSound } from "@/lib/desktop-sounds";
-import { RabbitVerse } from "@/components/rabbit-verse";
-import { adminSequence } from "@/lib/rabbit-rules";
+import { Hqs } from "@/components/hqs";
 import { FileExplorer } from "@/components/file-explorer";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
     { title: "Área de trabalho — Meu PC Windows 95" },
-    { name: "description", content: "Seu computador retrô, com Galeria, Projetos, Câmera e a fita Incidente 1942 em uma área de trabalho inspirada no Windows 95." },
+    { name: "description", content: "Seu computador retrô com HQS, HQ ESPECIAL NATAL, Galeria, Projetos, Câmera e Incidente 1942." },
     { property: "og:title", content: "Área de trabalho — Meu PC Windows 95" },
-    { property: "og:description", content: "Uma viagem ao Windows 95: ícones pixelados, menu Iniciar e a fita Incidente 1942 guardada até a liberação." },
+    { property: "og:description", content: "Uma viagem ao Windows 95 com quadrinhos no app HQS e a fita Incidente 1942." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -27,7 +26,6 @@ function Index() {
   const [startOpen, setStartOpen] = useState(false);
   const [muted, setMuted] = useState(false);
   const [clock, setClock] = useState("--:--");
-  const typedRef = useRef("");
   const okRef = useRef<HTMLButtonElement>(null);
   const shortcutRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const currentApp = desktopApps.find(app => app.name === opened);
@@ -66,18 +64,6 @@ function Index() {
     if (opened) okRef.current?.focus();
   }, [opened]);
 
-  useEffect(() => {
-    const handleTyping = (event: KeyboardEvent) => {
-      const target = event.target;
-      if (target instanceof HTMLElement && (target.closest('input, textarea, [contenteditable="true"]'))) return;
-      if (event.ctrlKey || event.metaKey || event.altKey || event.key.length !== 1) return;
-      typedRef.current = adminSequence(typedRef.current, event.key);
-      if (typedRef.current === "admin") { typedRef.current = ""; setOpened("admin"); setStartOpen(false); }
-    };
-    window.addEventListener("keydown", handleTyping);
-    return () => window.removeEventListener("keydown", handleTyping);
-  }, []);
-
   function openApp(app: DesktopApp) {
     playSound(isAppAvailable(app) ? "open" : "locked");
     setSelected(app.name);
@@ -110,8 +96,8 @@ function Index() {
         </div>
       </div>
 
-      {opened && <div className={`modal-layer ${currentApp?.id === "rabbit" || opened === "admin" ? "maximized-layer" : ""}`} onClick={event => event.stopPropagation()}>
-        <section className={`retro-window ${currentApp?.id === "incidente" ? "video-window" : ""} ${currentApp?.id === "rabbit" || opened === "admin" ? "maximized-window" : ""}`} role="dialog" aria-modal="true" aria-labelledby="window-heading" aria-describedby={currentApp?.id === "rabbit" || opened === "admin" ? undefined : "window-description"} onKeyDown={event => {
+      {opened && <div className={`modal-layer ${currentApp?.id === "hqs" ? "maximized-layer" : ""}`} onClick={event => event.stopPropagation()}>
+        <section className={`retro-window ${currentApp?.id === "incidente" ? "video-window" : ""} ${currentApp?.id === "hqs" ? "maximized-window" : ""}`} role="dialog" aria-modal="true" aria-labelledby="window-heading" aria-describedby={currentApp?.id === "hqs" ? undefined : "window-description"} onKeyDown={event => {
           if (event.key === "Tab") {
             const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), a[href]'));
             const first = controls[0]; const last = controls.at(-1);
@@ -121,16 +107,16 @@ function Index() {
         }}>
           <div className="window-title">
             {currentApp ? <PixelIcon name={currentApp.id} /> : <Monitor size={16} />}
-            <span id="window-heading">{currentApp ? `${currentApp.name}` : opened === "admin" ? "Administração" : "Sobre o Windows"}</span>
+            <span id="window-heading">{currentApp ? `${currentApp.name}` : "Sobre o Windows"}</span>
             <Button variant="retro" className="close-button" aria-label="Fechar janela" onClick={closeWindow}><X /></Button>
           </div>
-          {currentApp?.id === "rabbit" || opened === "admin" ? <RabbitVerse key={opened} adminPanel={opened === "admin"} /> : currentApp?.id === "incidente" ? <div id="window-description"><FileExplorer app={currentApp} released={appReleased} onOpenFile={() => playSound(appReleased ? "open" : "locked")} onBack={() => playSound("click")} onCloseWindow={closeWindow} /></div> : <div className="window-body">
+          {currentApp?.id === "hqs" ? <Hqs onSound={playSound} /> : currentApp?.id === "incidente" ? <div id="window-description"><FileExplorer app={currentApp} released={appReleased} onOpenFile={() => playSound(appReleased ? "open" : "locked")} onBack={() => playSound("click")} onCloseWindow={closeWindow} /></div> : <div className="window-body">
             {currentApp ? <PixelIcon name="lock" /> : <WindowsFlag />}
             <div id="window-description">
               {currentApp ? <><p>Este aplicativo está bloqueado.</p><p className="secondary-text">{currentApp.name} ainda não está disponível.<br />Volte em breve!</p></> : <><div className="about-heading">Microsoft Windows 95</div><p>Meu PC · Edição pessoal</p><p className="secondary-text">Uma pequena viagem no tempo.<br />© 1995 Microsoft Corporation.<br />Simulação independente, sem afiliação à Microsoft.</p></>}
             </div>
           </div>}
-          {currentApp?.id !== "rabbit" && opened !== "admin" && <div className="window-footer"><Button ref={okRef} variant="retro" onClick={closeWindow}>OK</Button></div>}
+          {currentApp?.id !== "hqs" && <div className="window-footer"><Button ref={okRef} variant="retro" onClick={closeWindow}>OK</Button></div>}
         </section>
       </div>}
 
@@ -146,7 +132,7 @@ function Index() {
       <footer className="taskbar" aria-label="Barra de tarefas" onClick={event => event.stopPropagation()}>
         <Button variant="retro" className={`start-button ${startOpen ? "pressed" : ""}`} aria-expanded={startOpen} aria-label="Iniciar" onClick={() => { playSound(startOpen ? "click" : "menu"); setStartOpen(value => !value); }}><WindowsFlag />Iniciar</Button>
         <div className="taskbar-divider" />
-        <Button variant="retro" className="task-button" onClick={() => { setStartOpen(false); if (opened) closeWindow(); else playSound("click"); }}><Monitor />{opened ? (currentApp?.name ?? (opened === "admin" ? "Administração" : "Sobre o Windows")) : "Área de trabalho"}</Button>
+        <Button variant="retro" className="task-button" onClick={() => { setStartOpen(false); if (opened) closeWindow(); else playSound("click"); }}><Monitor />{opened ? (currentApp?.name ?? "Sobre o Windows") : "Área de trabalho"}</Button>
         <div className="system-tray">
           <Button variant="retro" className="tray-button" aria-label={muted ? "Ativar som" : "Silenciar"} title={muted ? "Ativar som" : "Silenciar"} aria-pressed={muted} onClick={toggleSound}>{muted ? <VolumeX /> : <Volume2 />}</Button>
           <time aria-label="Hora atual">{clock}</time>

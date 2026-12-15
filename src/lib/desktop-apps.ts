@@ -22,7 +22,7 @@ export type DesktopApp = {
 };
 
 export const desktopApps: DesktopApp[] = [
-  { id: "rabbit", name: "Rabbit Verse", locked: false },
+  { id: "hqs", name: "HQS", locked: false },
   { id: "gallery", name: "Galeria", locked: true },
   { id: "projects", name: "Projetos", locked: true },
   { id: "camera", name: "Câmera", locked: true },
